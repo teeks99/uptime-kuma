@@ -1979,6 +1979,24 @@
                                 </div>
                             </div>
 
+                            <!-- IP Family -->
+                            <div v-if="monitor.type === 'ping'" class="my-3">
+                                <label for="ipFamily" class="form-label">{{ $t("Ip Family") }}</label>
+                                <select id="ipFamily" v-model="monitor.ipFamily" class="form-select">
+                                    <option :value="null">{{ $t("auto-select") }}</option>
+                                    <option value="ipv4">IPv4</option>
+                                    <option value="ipv6">IPv6</option>
+                                </select>
+                                <i18n-t keypath="pingIpFamilyDescription" tag="div" class="form-text">
+                                    <template #ping4>
+                                        <code>ping -4</code>
+                                    </template>
+                                    <template #ping6>
+                                        <code>ping -6</code>
+                                    </template>
+                                </i18n-t>
+                            </div>
+
                             <!-- Websocket Upgrade only -->
                             <template v-if="monitor.type === 'websocket-upgrade'">
                                 <div class="my-3">
