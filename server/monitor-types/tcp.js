@@ -1,6 +1,7 @@
 const { MonitorType } = require("./monitor-type");
 const { UP } = require("../../src/util");
 const tcpp = require("tcp-ping");
+const { resolveForIpFamily } = require("./ping");
 
 /**
  * Send TCP request to specified hostname and port
@@ -38,8 +39,14 @@ class TCPMonitorType extends MonitorType {
      * @inheritdoc
      */
     async check(monitor, heartbeat, _server) {
+        let address = monitor.hostname;
+        if (monitor.ipFamily === "ipv4" || monitor.ipFamily === "ipv6") {
+            // Connect over that IP version only, never falling back to the other one
+            address = await resolveForIpFamily(monitor.hostname, monitor.ipFamily);
+        }
+
         try {
-            const resp = await tcping(monitor.hostname, monitor.port);
+            const resp = await tcping(address, monitor.port);
             heartbeat.ping = resp;
             heartbeat.msg = `${resp} ms`;
             heartbeat.status = UP;
