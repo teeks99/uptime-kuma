@@ -1980,19 +1980,36 @@
                             </div>
 
                             <!-- IP Family -->
-                            <div v-if="monitor.type === 'ping'" class="my-3">
+                            <div v-if="monitor.type === 'ping' || monitor.type === 'port'" class="my-3">
                                 <label for="ipFamily" class="form-label">{{ $t("Ip Family") }}</label>
                                 <select id="ipFamily" v-model="monitor.ipFamily" class="form-select">
                                     <option :value="null">{{ $t("auto-select") }}</option>
                                     <option value="ipv4">IPv4</option>
                                     <option value="ipv6">IPv6</option>
                                 </select>
-                                <i18n-t keypath="pingIpFamilyDescription" tag="div" class="form-text">
+                                <i18n-t
+                                    v-if="monitor.type === 'ping'"
+                                    keypath="pingIpFamilyDescription"
+                                    tag="div"
+                                    class="form-text"
+                                >
                                     <template #ping4>
                                         <code>ping -4</code>
                                     </template>
                                     <template #ping6>
                                         <code>ping -6</code>
+                                    </template>
+                                </i18n-t>
+                                <i18n-t
+                                    v-else-if="monitor.ipFamily == null"
+                                    keypath="ipFamilyDescriptionAutoSelect"
+                                    tag="div"
+                                    class="form-text"
+                                >
+                                    <template #happyEyeballs>
+                                        <a href="https://en.wikipedia.org/wiki/Happy_Eyeballs" target="_blank">
+                                            {{ $t("Happy Eyeballs algorithm") }}
+                                        </a>
                                     </template>
                                 </i18n-t>
                             </div>

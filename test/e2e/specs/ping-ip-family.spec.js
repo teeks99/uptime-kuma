@@ -41,14 +41,14 @@ test.describe("Ping monitor IP family", () => {
         await screenshot(testInfo, page);
     });
 
-    test("the ping IP family field only shows for ping monitors", async ({ page }) => {
+    test("the ping IP family text only shows for ping monitors", async ({ page }) => {
         await page.goto("./add");
         await login(page);
 
         await page.getByTestId("monitor-type-select").selectOption("ping");
         await expect(page.getByText("The IP version to ping over, like ping -4 or ping -6.")).toBeVisible();
 
-        await page.getByTestId("monitor-type-select").selectOption("port");
+        await page.getByTestId("monitor-type-select").selectOption("dns");
         await expect(page.getByLabel("IP Family")).toBeHidden();
     });
 });
