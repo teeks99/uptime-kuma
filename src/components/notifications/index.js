@@ -29,6 +29,7 @@ import Indigo from "./Indigo.vue";
 import HeiiOnCall from "./HeiiOnCall.vue";
 import Keep from "./Keep.vue";
 import Kook from "./Kook.vue";
+import Kudosity from "./Kudosity.vue";
 import Kwtsms from "./Kwtsms.vue";
 import Line from "./Line.vue";
 import LunaSea from "./LunaSea.vue";
@@ -38,6 +39,7 @@ import NextcloudTalk from "./NextcloudTalk.vue";
 import Nostr from "./Nostr.vue";
 import NotifyApp from "./NotifyApp.vue";
 import Ntfy from "./Ntfy.vue";
+import Opush from "./Opush.vue";
 import Octopush from "./Octopush.vue";
 import OneChat from "./OneChat.vue";
 import OneBot from "./OneBot.vue";
@@ -148,6 +150,7 @@ const NotificationFormList = {
     HeiiOnCall: HeiiOnCall,
     Keep: Keep,
     Kook: Kook,
+    kudosity: Kudosity,
     kwtsms: Kwtsms,
     line: Line,
     lunasea: LunaSea,
@@ -157,6 +160,7 @@ const NotificationFormList = {
     nostr: Nostr,
     notifyapp: NotifyApp,
     ntfy: Ntfy,
+    opush: Opush,
     octopush: Octopush,
     OneChat: OneChat,
     OneBot: OneBot,
