@@ -21,7 +21,7 @@ module.exports.backupSocketHandler = (socket) => {
 
             const monitors = await R.findAll("monitor", " AND user_id = ? ", [userID]);
             const proxies = await R.findAll("proxy", " AND user_id = ? ", [userID]);
-            const docker_hosts = await R.findAll("docker_host", " AND user_id = ? ", [userID]);
+            const dockerHosts = await R.findAll("docker_host", " AND user_id = ? ", [userID]);
             const maintenances = await R.findAll("maintenance", " AND user_id = ? ", [userID]);
             const notifications = await R.findAll("notification", " AND user_id = ? ", [userID]);
 
@@ -77,7 +77,7 @@ module.exports.backupSocketHandler = (socket) => {
                 data: {
                     monitor: monitors.map((b) => b.export()),
                     proxy: proxies.map((b) => b.export()),
-                    docker_host: docker_hosts.map((b) => b.export()),
+                    docker_host: dockerHosts.map((b) => b.export()),
                     maintenance: maintenances.map((b) => b.export()),
                     notification: notifications.map((b) => b.export()),
                     monitor_tag: monitorTags.map((b) => b.export()),
