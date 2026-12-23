@@ -33,6 +33,7 @@ import Kudosity from "./Kudosity.vue";
 import Kwtsms from "./Kwtsms.vue";
 import Line from "./Line.vue";
 import LunaSea from "./LunaSea.vue";
+import MeowPush from "./MeowPush.vue";
 import Matrix from "./Matrix.vue";
 import Mattermost from "./Mattermost.vue";
 import NextcloudTalk from "./NextcloudTalk.vue";
@@ -49,6 +50,7 @@ import Opsgenie from "./Opsgenie.vue";
 import OpsiMate from "./OpsiMate.vue";
 import JiraServiceManagement from "./JiraServiceManagement.vue";
 import PagerDuty from "./PagerDuty.vue";
+import TeamPager from "./TeamPager.vue";
 import FlashDuty from "./FlashDuty.vue";
 import Flowtriq from "./Flowtriq.vue";
 import PagerTree from "./PagerTree.vue";
@@ -155,6 +157,7 @@ const NotificationFormList = {
     kwtsms: Kwtsms,
     line: Line,
     lunasea: LunaSea,
+    meowpush: MeowPush,
     matrix: Matrix,
     mattermost: Mattermost,
     nextcloudtalk: NextcloudTalk,
@@ -171,6 +174,7 @@ const NotificationFormList = {
     OpsiMate: OpsiMate,
     JiraServiceManagement: JiraServiceManagement,
     PagerDuty: PagerDuty,
+    TeamPager: TeamPager,
     FlashDuty: FlashDuty,
     Flowtriq: Flowtriq,
     PagerTree: PagerTree,

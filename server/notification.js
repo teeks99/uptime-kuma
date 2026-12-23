@@ -34,6 +34,7 @@ const Kudosity = require("./notification-providers/kudosity");
 const Kwtsms = require("./notification-providers/kwtsms");
 const Line = require("./notification-providers/line");
 const LunaSea = require("./notification-providers/lunasea");
+const MeowPush = require("./notification-providers/meowpush");
 const Matrix = require("./notification-providers/matrix");
 const Mattermost = require("./notification-providers/mattermost");
 const NextcloudTalk = require("./notification-providers/nextcloudtalk");
@@ -49,6 +50,7 @@ const Opsgenie = require("./notification-providers/opsgenie");
 const OpsiMate = require("./notification-providers/opsimate");
 const JiraServiceManagement = require("./notification-providers/jira-service-management");
 const PagerDuty = require("./notification-providers/pagerduty");
+const TeamPager = require("./notification-providers/teampager");
 const Pumble = require("./notification-providers/pumble");
 const FlashDuty = require("./notification-providers/flashduty");
 const Flowtriq = require("./notification-providers/flowtriq");
@@ -166,6 +168,7 @@ class Notification {
             new Kwtsms(),
             new Line(),
             new LunaSea(),
+            new MeowPush(),
             new Matrix(),
             new Mattermost(),
             new NextcloudTalk(),
@@ -182,6 +185,7 @@ class Notification {
             new OpsiMate(),
             new JiraServiceManagement(),
             new PagerDuty(),
+            new TeamPager(),
             new FlashDuty(),
             new Flowtriq(),
             new PagerTree(),
