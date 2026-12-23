@@ -11,6 +11,10 @@ const HAS_IPV6_LOOPBACK = Object.values(os.networkInterfaces())
     .flat()
     .some((iface) => iface.internal && iface.family === "IPv6" && iface.address === "::1");
 
+// The ping library runs macOS ping6 with "-t <deadline>", but ping6 has no timeout option
+// and its -t is an unrelated flag, so the command breaks
+const SKIP_IPV6_PING = process.platform === "darwin" ? "macOS ping6 has no timeout option" : !HAS_IPV6_LOOPBACK;
+
 /**
  * A DNS lookup stub that records how it was called
  * @param {string} address Address the stub resolves to
@@ -90,7 +94,7 @@ describe("ping() with an IP family", () => {
         assert.strictEqual(typeof time, "number");
     });
 
-    test("ping() reaches the IPv6 loopback when the IP family is IPv6", { skip: !HAS_IPV6_LOOPBACK }, async () => {
+    test("ping() reaches the IPv6 loopback when the IP family is IPv6", { skip: SKIP_IPV6_PING }, async () => {
         const time = await ping("::1", ...PING_ARGS, "ipv6");
         assert.strictEqual(typeof time, "number");
     });
