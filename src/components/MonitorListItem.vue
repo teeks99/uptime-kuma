@@ -30,7 +30,12 @@
                         style="min-width: 0"
                     >
                         <div class="me-1">
-                            <Uptime :monitor="monitor" type="24" :pill="true" />
+                            <Uptime
+                                :monitor="monitor"
+                                type="24"
+                                :pill="true"
+                                @click.prevent="hasChildren && changeCollapsed()"
+                            />
                         </div>
                         <div class="d-flex align-items-center gap-2 flex-fill" style="min-width: 0">
                             <span
